@@ -103,8 +103,8 @@ namespace Mini_Fitness_Tracker1
                 {
                     if (users[index].days[i].date == users[index].workOutPlans[num - 1].date)
                     {
-                        users[index].days[i].minutes -= workOutPlan.time;
-                        users[index].days[i].calories -= workOutPlan.time * exercises[num - 1].CaloriesBurnedPerMin;
+                        users[index].days[i].minutes -= users[index].workOutPlans[num-1].time;
+                        users[index].days[i].calories -= users[index].workOutPlans[num-1].calories ;
                         if (users[index].days[i].calories == 0)
                         {
                             users[index].days.Remove(users[index].days[i]);
@@ -152,7 +152,7 @@ namespace Mini_Fitness_Tracker1
                     if (parts.Length != 2) continue;
 
                     string username = parts[0];
-                string[] daysParts = parts[1].Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                string[] plans = parts[1].Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
 
                 var user = users.FirstOrDefault(u => u.Username == username);
                     if (user == null) continue;
